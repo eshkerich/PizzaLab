@@ -181,17 +181,22 @@ newman run postman/PizzaLab.postman_collection.json \
 
 ## 11. Документы лабораторных работ
 
-- `docs/SRS.md` — бизнес-, пользовательские, функциональные и нефункциональные требования, use case, диаграммы.
-- `docs/requirements-verification.md` — способ проверки каждого требования и сверка с приложением.
-- `docs/test-plan.md` — цели, стратегия, области, критерии, метрики.
-- `docs/checklist.md` — положительные и отрицательные проверки по каждому FR.
-- `docs/test-cases.md` — 30 подробных тест-кейсов с данными, шагами, ожидаемыми и фактическими результатами.
-- `docs/compatibility-security.md` — совместимость UI, API/security-проверки.
-- `docs/load-test-plan-results.md` — профиль, прогон, измерения, график и анализ узкого места.
-- `docs/traceability-matrix.md` — связи BR/FR/NFR ↔ тест-кейсы ↔ артефакты и расчёт покрытия.
-- `docs/lab-map.md` — карта соответствия каждому пункту ЛР1–ЛР5.
-- `условие.txt` — исходное задание, включённое в архив.
-- `ISSUES.md` — история найденных дефектов и исправлений.
+- [`docs/SRS.md`](docs/SRS.md) — бизнес-, пользовательские, функциональные и нефункциональные требования, use case, диаграммы.
+- [`docs/requirements-verification.md`](docs/requirements-verification.md) — способ проверки каждого требования и сверка с приложением.
+- [`docs/test-plan.md`](docs/test-plan.md) — цели, стратегия, области, критерии, метрики.
+- [`docs/checklist.md`](docs/checklist.md) — положительные и отрицательные проверки по каждому FR.
+- [`docs/test-cases.md`](docs/test-cases.md) — 30 подробных тест-кейсов с данными, шагами, ожидаемыми и фактическими результатами.
+- [`docs/compatibility-security.md`](docs/compatibility-security.md) — совместимость UI, API/security-проверки.
+- [`docs/load-test-plan-results.md`](docs/load-test-plan-results.md) — профиль, прогон, измерения, график и анализ узкого места.
+- [`docs/traceability-matrix.md`](docs/traceability-matrix.md) — связи BR/FR/NFR ↔ тест-кейсы ↔ артефакты и расчёт покрытия.
+- [`docs/lab-map.md`](docs/lab-map.md) — карта соответствия каждому пункту ЛР1–ЛР5.
+- [`условие.txt`](условие.txt) — исходное задание, включённое в архив.
+- [`ISSUES.md`](ISSUES.md) — история найденных дефектов и исправлений.
+- [`docs/reports/coverage.txt`](docs/reports/coverage.txt) — отчёт покрытия (96.81%).
+- [`docs/reports/junit.xml`](docs/reports/junit.xml) — JUnit-отчёт pytest (46 passed).
+- [`docs/reports/load-results.json`](docs/reports/load-results.json) — машиночитаемые результаты нагрузки.
+- [`docs/reports/load-response.png`](docs/reports/load-response.png) — график времени отклика.
+- [`docs/reports/static-analysis.md`](docs/reports/static-analysis.md) — отчёт Ruff/compileall/node.
 
 ## 12. Структура репозитория
 
