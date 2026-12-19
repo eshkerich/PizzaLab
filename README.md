@@ -190,7 +190,7 @@ newman run postman/PizzaLab.postman_collection.json \
 - [`docs/load-test-plan-results.md`](docs/load-test-plan-results.md) — профиль, прогон, измерения, график и анализ узкого места.
 - [`docs/traceability-matrix.md`](docs/traceability-matrix.md) — связи BR/FR/NFR ↔ тест-кейсы ↔ артефакты и расчёт покрытия.
 - [`docs/lab-map.md`](docs/lab-map.md) — карта соответствия каждому пункту ЛР1–ЛР5.
-- [`условие.txt`](условие.txt) — исходное задание, включённое в архив.
+- [`условие.txt`](условие.txt) — исходное задание.
 - [`ISSUES.md`](ISSUES.md) — история найденных дефектов и исправлений.
 - [`docs/reports/coverage.txt`](docs/reports/coverage.txt) — отчёт покрытия (96.81%).
 - [`docs/reports/junit.xml`](docs/reports/junit.xml) — JUnit-отчёт pytest (46 passed).
