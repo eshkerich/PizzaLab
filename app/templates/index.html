@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="PizzaLab — онлайн-заказ пиццы с отслеживанием статуса доставки">
+  <title>Тесто & Томат — PizzaLab</title>
+  <link rel="icon" href="/favicon.ico" type="image/svg+xml">
+  <link rel="stylesheet" href="/static/styles.css">
+  <script defer src="/static/app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="Тесто и Томат — на главную" data-testid="brand-home"><span class="brand-mark">П</span><span>Тесто <i>&</i> Томат</span></a>
+    <nav aria-label="Основная навигация"><a href="#menu">Меню</a><a href="#how">Как это работает</a><a href="#account">Мои заказы</a></nav>
+    <button class="cart-pill" id="cart-jump" type="button">Корзина <span id="cart-count">0</span></button>
+  </header>
+  <main>
+    <section class="hero">
+      <div class="hero-copy"><span class="eyebrow">ПИЦЦА, КОТОРАЯ ОБЪЕДИНЯЕТ</span><h1>Горячая пицца.<br><em>Большие</em> планы.</h1><p>Готовим из свежих продуктов, бережно упаковываем и привозим прямо к вашей двери.</p><a class="button button-primary" href="#menu">Выбрать пиццу <span>↘</span></a><div class="hero-note"><span class="note-dot"></span> Среднее время доставки — 35–45 минут</div></div>
+      <div class="hero-art" aria-label="Иллюстрация пиццы"><div class="sun"></div><div class="pizza-plate"><div class="pizza"><span class="topping t1"></span><span class="topping t2"></span><span class="topping t3"></span><span class="topping t4"></span><span class="topping t5"></span><span class="leaf l1"></span><span class="leaf l2"></span><span class="leaf l3"></span></div></div><div class="art-label">MADE WITH<br>LOVE & BASIL</div></div>
+    </section>
+    <section id="menu" class="section menu-section">
+      <div class="section-head"><div><span class="eyebrow">НАШЕ МЕНЮ</span><h2>Выберите своего <em>фаворита</em></h2></div><p>Классика и новые сочетания —<br>всегда с хрустящей корочкой.</p></div>
+      <div id="menu-grid" class="menu-grid" data-testid="menu-grid"><div class="loading">Загружаем меню…</div></div>
+    </section>
+    <section id="how" class="steps-band"><div><span class="eyebrow">ПРОСТО И УДОБНО</span><h2>От духовки<br>до двери.</h2></div><div class="step"><b>01</b><h3>Выберите</h3><p>Добавьте любимую пиццу в корзину.</p></div><div class="step"><b>02</b><h3>Закажите</h3><p>Укажите адрес и подтвердите заказ.</p></div><div class="step"><b>03</b><h3>Наслаждайтесь</h3><p>Следите за статусом и встречайте курьера.</p></div></section>
+    <section class="section order-layout">
+      <div class="cart-panel" id="cart"><span class="eyebrow">ВАШ ВЫБОР</span><h2>Корзина</h2><div id="cart-lines" class="cart-lines"><p class="muted">Пока здесь пусто. Самое время выбрать пиццу.</p></div><div class="cart-total"><span>Итого без доставки</span><strong id="cart-subtotal">€0.00</strong></div><button id="checkout-button" class="button button-primary wide" type="button" disabled>Оформить заказ</button><p class="tiny muted">Стоимость доставки рассчитывается по зоне.</p>
+      </div>
+      <div class="account-panel" id="account"><span class="eyebrow">ЛИЧНЫЙ КАБИНЕТ</span><h2>Ваши заказы</h2><div id="auth-area"><div class="auth-tabs"><button class="tab active" id="show-login" type="button">Войти</button><button class="tab" id="show-register" type="button">Регистрация</button></div><form id="auth-form"><label id="name-wrap" class="hidden">Имя<input name="full_name" autocomplete="name" minlength="2" placeholder="Как к вам обращаться"></label><label>Email<input name="email" type="email" autocomplete="email" placeholder="name@example.com" required></label><label>Пароль<input name="password" type="password" autocomplete="current-password" minlength="8" placeholder="Не менее 8 символов" required></label><button class="button button-dark wide" type="submit" id="auth-submit">Войти</button></form></div><div id="signed-area" class="hidden"><div class="signed-row"><div><strong id="signed-name"></strong><span id="signed-email" class="muted tiny"></span></div><button id="logout-button" class="text-button" type="button">Выйти</button></div><div id="order-list"><p class="muted">У вас пока нет заказов.</p></div></div><p id="notice" class="notice" role="status" aria-live="polite"></p></div>
+    </section>
+  </main>
+  <footer><a class="brand" href="/">Тесто <i>&</i> Томат</a><span>PizzaLab · Учебный проект по тестированию ПО</span><span>Сделано с любовью и базиликом</span></footer>
+</body>
+</html>

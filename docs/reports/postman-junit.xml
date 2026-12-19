@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="PizzaLab API — ЛР 4" tests="39" time="0.763">
+  <testsuite name="01 — Health" id="b097dc4a-34b3-482b-be70-472ddcdf7b16" timestamp="2026-12-19T23:35:04.940Z" tests="2" failures="0" errors="0" time="0.024">
+    <testcase name="HTTP 200" time="0.024" classname="01Health"/>
+    <testcase name="Сервис healthy" time="0.024" classname="01Health"/>
+  </testsuite>
+  <testsuite name="02 — Каталог пицц" id="1dab058e-6d17-4007-8521-2c08ee5ad8cd" timestamp="2026-12-19T23:35:04.940Z" tests="3" failures="0" errors="0" time="0.004">
+    <testcase name="HTTP 200" time="0.004" classname="02"/>
+    <testcase name="Не менее пяти пицц" time="0.004" classname="02"/>
+    <testcase name="Есть обязательные поля" time="0.004" classname="02"/>
+  </testsuite>
+  <testsuite name="03 — Карточка пиццы" id="1445b37a-29a9-446b-86bd-d0cc980601a8" timestamp="2026-12-19T23:35:04.940Z" tests="2" failures="0" errors="0" time="0.005">
+    <testcase name="HTTP 200" time="0.005" classname="03"/>
+    <testcase name="id совпадает с параметром" time="0.005" classname="03"/>
+  </testsuite>
+  <testsuite name="04 — Несуществующая пицца (негативный)" id="3891a3a8-c05b-4acb-9781-7dedd523efa5" timestamp="2026-12-19T23:35:04.940Z" tests="2" failures="0" errors="0" time="0.006">
+    <testcase name="HTTP 404" time="0.006" classname="04"/>
+    <testcase name="Понятная ошибка" time="0.006" classname="04"/>
+  </testsuite>
+  <testsuite name="05 — Расчёт доставки" id="df778eac-6fb6-4eb2-9add-213ee97b9f5c" timestamp="2026-12-19T23:35:04.940Z" tests="1" failures="0" errors="0" time="0.003">
+    <testcase name="HTTP 200 и EUR" time="0.003" classname="05"/>
+  </testsuite>
+  <testsuite name="06 — Неизвестная зона (негативный)" id="8f100cb6-dfee-45c6-8cfb-65fe1b5843c1" timestamp="2026-12-19T23:35:04.940Z" tests="1" failures="0" errors="0" time="0.002">
+    <testcase name="HTTP 422" time="0.002" classname="06"/>
+  </testsuite>
+  <testsuite name="07 — Неавторизованный профиль (негативный)" id="1a79ccb7-cd9a-4dba-b530-d58bce0edeb8" timestamp="2026-12-19T23:35:04.940Z" tests="1" failures="0" errors="0" time="0.003">
+    <testcase name="HTTP 401 без токена" time="0.003" classname="07"/>
+  </testsuite>
+  <testsuite name="08 — Неверная ручка (негативный)" id="99453277-94c2-45be-bd7f-73779240ae22" timestamp="2026-12-19T23:35:04.940Z" tests="1" failures="0" errors="0" time="0.002">
+    <testcase name="HTTP 404" time="0.002" classname="08"/>
+  </testsuite>
+  <testsuite name="09 — Регистрация клиента" id="bcfd59a5-bf7c-42b4-886a-ecc62e729719" timestamp="2026-12-19T23:35:04.940Z" tests="2" failures="0" errors="0" time="0.078">
+    <testcase name="HTTP 201" time="0.078" classname="09"/>
+    <testcase name="Пароль не возвращается" time="0.078" classname="09"/>
+  </testsuite>
+  <testsuite name="10 — Повторная регистрация (негативный)" id="969e5193-e696-41bc-8255-b365bfde40f5" timestamp="2026-12-19T23:35:04.940Z" tests="1" failures="0" errors="0" time="0.005">
+    <testcase name="HTTP 409" time="0.005" classname="10"/>
+  </testsuite>
+  <testsuite name="11 — Невалидная регистрация (негативный)" id="8fdd2a6e-a7fc-4e4f-9e68-f3a00d8df17a" timestamp="2026-12-19T23:35:04.940Z" tests="1" failures="0" errors="0" time="0.004">
+    <testcase name="HTTP 422" time="0.004" classname="11"/>
+  </testsuite>
+  <testsuite name="12 — Логин клиента" id="7f0ddfd1-0d33-4dd7-a7eb-0f2a6fec6baa" timestamp="2026-12-19T23:35:04.940Z" tests="2" failures="0" errors="0" time="0.082">
+    <testcase name="HTTP 200" time="0.082" classname="12"/>
+    <testcase name="Bearer token получен" time="0.082" classname="12"/>
+  </testsuite>
+  <testsuite name="13 — Неверный пароль (негативный)" id="0da01f0b-b3c3-49ff-a28c-b45b38861161" timestamp="2026-12-19T23:35:04.940Z" tests="1" failures="0" errors="0" time="0.075">
+    <testcase name="HTTP 401" time="0.075" classname="13"/>
+  </testsuite>
+  <testsuite name="14 — Мой профиль" id="d9ce8828-3525-4363-903b-0d825168d150" timestamp="2026-12-19T23:35:04.940Z" tests="2" failures="0" errors="0" time="0.004">
+    <testcase name="HTTP 200" time="0.004" classname="14"/>
+    <testcase name="Профиль соответствует пользователю" time="0.004" classname="14"/>
+  </testsuite>
+  <testsuite name="15 — Создать заказ" id="56f5149a-2bc7-48e6-afb5-1b50d4d8acbd" timestamp="2026-12-19T23:35:04.940Z" tests="1" failures="0" errors="0" time="0.014">
+    <testcase name="HTTP 201 и CREATED" time="0.014" classname="15"/>
+  </testsuite>
+  <testsuite name="16 — Пустой заказ (негативный)" id="263de11a-f5a3-4d04-aae0-1a70c84f9564" timestamp="2026-12-19T23:35:04.940Z" tests="1" failures="0" errors="0" time="0.004">
+    <testcase name="HTTP 422" time="0.004" classname="16"/>
+  </testsuite>
+  <testsuite name="17 — Заказы клиента" id="703775ce-e904-4f21-b866-ecd7ff9fa2f8" timestamp="2026-12-19T23:35:04.940Z" tests="1" failures="0" errors="0" time="0.008">
+    <testcase name="HTTP 200 и заказ в списке" time="0.008" classname="17"/>
+  </testsuite>
+  <testsuite name="18 — Заказ клиента по id" id="e87485d2-2859-4c02-a03d-7248e0813c19" timestamp="2026-12-19T23:35:04.940Z" tests="1" failures="0" errors="0" time="0.006">
+    <testcase name="HTTP 200 и id совпадает" time="0.006" classname="18Id"/>
+  </testsuite>
+  <testsuite name="18a — Регистрация второго клиента (для IDOR)" id="a94b259b-3717-46ef-aa4a-a854ee579192" timestamp="2026-12-19T23:35:04.940Z" tests="0" failures="0" errors="0" time="0.085"/>
+  <testsuite name="18b — Логин второго клиента" id="9ab6b6c4-6a18-458c-955c-65ce82ea83ba" timestamp="2026-12-19T23:35:04.940Z" tests="1" failures="0" errors="0" time="0.100">
+    <testcase name="Второй пользователь вошёл" time="0.100" classname="18B"/>
+  </testsuite>
+  <testsuite name="18c — IDOR: чтение чужого заказа запрещено" id="2f6e02ec-0532-4aa9-b101-fb15e81e0a7e" timestamp="2026-12-19T23:35:04.940Z" tests="1" failures="0" errors="0" time="0.004">
+    <testcase name="Чужой заказ скрыт (404)" time="0.004" classname="18CIdor"/>
+  </testsuite>
+  <testsuite name="18d — IDOR: отмена чужого заказа запрещена" id="3be5c291-c8a9-4ad3-943a-3cf77d0c85a4" timestamp="2026-12-19T23:35:04.940Z" tests="1" failures="0" errors="0" time="0.005">
+    <testcase name="Чужой заказ нельзя отменить (404)" time="0.005" classname="18DIdor"/>
+  </testsuite>
+  <testsuite name="19 — Checkout заказа" id="f21ee029-9fde-4e54-8f9e-b7201d149312" timestamp="2026-12-19T23:35:04.940Z" tests="1" failures="0" errors="0" time="0.014">
+    <testcase name="Заказ подтверждён" time="0.014" classname="19Checkout"/>
+  </testsuite>
+  <testsuite name="20 — Оплатить заказ" id="d5314ec2-8fb0-4c2a-8dd8-863b24605ea8" timestamp="2026-12-19T23:35:04.940Z" tests="1" failures="0" errors="0" time="0.016">
+    <testcase name="Заказ оплачен" time="0.016" classname="20"/>
+  </testsuite>
+  <testsuite name="20a — Создать заказ для проверки запрета ранней оплаты" id="11a97740-bc5c-4b1a-ac33-c75e112084c3" timestamp="2026-12-19T23:35:04.940Z" tests="1" failures="0" errors="0" time="0.014">
+    <testcase name="Есть неоплаченный заказ" time="0.014" classname="20A"/>
+  </testsuite>
+  <testsuite name="21 — Оплата без подтверждения (негативный)" id="dac2fcb1-ba88-4e36-825d-b5f8c0776784" timestamp="2026-12-19T23:35:04.940Z" tests="1" failures="0" errors="0" time="0.006">
+    <testcase name="Оплата до подтверждения запрещена (409)" time="0.006" classname="21"/>
+  </testsuite>
+  <testsuite name="21a — Создать отдельный заказ для отмены" id="ff4a0e34-c4c6-47a3-b32b-03ef2d94c776" timestamp="2026-12-19T23:35:04.940Z" tests="1" failures="0" errors="0" time="0.008">
+    <testcase name="Создан второй заказ" time="0.008" classname="21A"/>
+  </testsuite>
+  <testsuite name="21b — Отменить неоплаченный заказ" id="b30c9d28-ff2d-4585-b23e-fc3cf26d6471" timestamp="2026-12-19T23:35:04.940Z" tests="1" failures="0" errors="0" time="0.011">
+    <testcase name="Статус CANCELLED" time="0.011" classname="21B"/>
+  </testsuite>
+  <testsuite name="22 — Логин сотрудника" id="54fc6aca-09f6-45c3-8570-7ccbbcbf2797" timestamp="2026-12-19T23:35:04.940Z" tests="1" failures="0" errors="0" time="0.082">
+    <testcase name="Вход сотрудника успешен" time="0.082" classname="22"/>
+  </testsuite>
+  <testsuite name="23 — Список заказов сотрудника" id="a1cfc0f0-4df0-4b07-8db8-86b842bed160" timestamp="2026-12-19T23:35:04.940Z" tests="1" failures="0" errors="0" time="0.007">
+    <testcase name="HTTP 200" time="0.007" classname="23"/>
+  </testsuite>
+  <testsuite name="24 — Перевести заказ в PREPARING" id="e430848d-af51-471e-a76d-0c439e089071" timestamp="2026-12-19T23:35:04.940Z" tests="1" failures="0" errors="0" time="0.013">
+    <testcase name="PREPARING" time="0.013" classname="24Preparing"/>
+  </testsuite>
+  <testsuite name="25 — Перевести заказ в BAKING" id="359583de-2230-4483-9c53-e13aa2b10cb3" timestamp="2026-12-19T23:35:04.940Z" tests="1" failures="0" errors="0" time="0.011">
+    <testcase name="BAKING" time="0.011" classname="25Baking"/>
+  </testsuite>
+  <testsuite name="26 — Перевести заказ в READY" id="a71bfa44-35fe-4b7b-ae9e-7646723c95e4" timestamp="2026-12-19T23:35:04.940Z" tests="1" failures="0" errors="0" time="0.011">
+    <testcase name="READY" time="0.011" classname="26Ready"/>
+  </testsuite>
+  <testsuite name="27 — Перевести заказ в DELIVERING" id="dc201995-baf2-47fb-9fbc-6ebdf716182a" timestamp="2026-12-19T23:35:04.940Z" tests="1" failures="0" errors="0" time="0.014">
+    <testcase name="DELIVERING" time="0.014" classname="27Delivering"/>
+  </testsuite>
+  <testsuite name="28 — Перевести заказ в DELIVERED" id="3410245a-b65d-4356-952b-f5ea699dd0d1" timestamp="2026-12-19T23:35:04.940Z" tests="1" failures="0" errors="0" time="0.011">
+    <testcase name="DELIVERED" time="0.011" classname="28Delivered"/>
+  </testsuite>
+  <testsuite name="29 — Неверный переход из terminal state (негативный)" id="5023b6a5-289e-4835-9fd8-889a41803095" timestamp="2026-12-19T23:35:04.940Z" tests="1" failures="0" errors="0" time="0.004">
+    <testcase name="HTTP 409" time="0.004" classname="29TerminalState"/>
+  </testsuite>
+  <testsuite name="30 — Клиент не может вызвать staff API (негативный)" id="3fc5f67a-1081-4573-8d41-d8e2a80a786d" timestamp="2026-12-19T23:35:04.940Z" tests="1" failures="0" errors="0" time="0.006">
+    <testcase name="HTTP 403" time="0.006" classname="30StaffApi"/>
+  </testsuite>
+  <testsuite name="31 — Выход клиента и отзыв токена" id="b6f63460-20f9-4ccd-9842-1b54b14d8775" timestamp="2026-12-19T23:35:04.940Z" tests="1" failures="0" errors="0" time="0.009">
+    <testcase name="HTTP 204" time="0.009" classname="31"/>
+  </testsuite>
+  <testsuite name="32 — Токен после logout больше не работает" id="0010be06-8a38-4bbd-8413-f0243cf53d60" timestamp="2026-12-19T23:35:04.940Z" tests="1" failures="0" errors="0" time="0.003">
+    <testcase name="HTTP 401 после logout" time="0.003" classname="32Logout"/>
+  </testsuite>
+</testsuites>

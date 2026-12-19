@@ -1,0 +1,186 @@
+﻿newman
+
+PizzaLab API — ЛР 4
+
+→ 01 — Health
+  GET http://127.0.0.1:8000/api/health [200 OK, 179B, 24ms]
+  √  HTTP 200
+  √  Сервис healthy
+
+→ 02 — Каталог пицц
+  GET http://127.0.0.1:8000/api/pizzas [200 OK, 1.03kB, 4ms]
+  √  HTTP 200
+  √  Не менее пяти пицц
+  √  Есть обязательные поля
+
+→ 03 — Карточка пиццы
+  GET http://127.0.0.1:8000/api/pizzas/1 [200 OK, 273B, 5ms]
+  √  HTTP 200
+  √  id совпадает с параметром
+
+→ 04 — Несуществующая пицца (негативный)
+  GET http://127.0.0.1:8000/api/pizzas/999999 [404 Not Found, 175B, 6ms]
+  √  HTTP 404
+  √  Понятная ошибка
+
+→ 05 — Расчёт доставки
+  GET http://127.0.0.1:8000/api/delivery/estimate?zone=CENTER [200 OK, 169B, 3ms]
+  √  HTTP 200 и EUR
+
+→ 06 — Неизвестная зона (негативный)
+  GET http://127.0.0.1:8000/api/delivery/estimate?zone=UNKNOWN [422 Unprocessable Entity, 204B, 2ms]
+  √  HTTP 422
+
+→ 07 — Неавторизованный профиль (негативный)
+  GET http://127.0.0.1:8000/api/me [401 Unauthorized, 189B, 3ms]
+  √  HTTP 401 без токена
+
+→ 08 — Неверная ручка (негативный)
+  GET http://127.0.0.1:8000/api/not-a-route [404 Not Found, 154B, 2ms]
+  √  HTTP 404
+
+→ 09 — Регистрация клиента
+  POST http://127.0.0.1:8000/api/auth/register [201 Created, 226B, 78ms]
+  √  HTTP 201
+  √  Пароль не возвращается
+
+→ 10 — Повторная регистрация (негативный)
+  POST http://127.0.0.1:8000/api/auth/register [409 Conflict, 216B, 5ms]
+  √  HTTP 409
+
+→ 11 — Невалидная регистрация (негативный)
+  POST http://127.0.0.1:8000/api/auth/register [422 Unprocessable Entity, 640B, 4ms]
+  √  HTTP 422
+
+→ 12 — Логин клиента
+  POST http://127.0.0.1:8000/api/auth/login [200 OK, 319B, 82ms]
+  √  HTTP 200
+  √  Bearer token получен
+
+→ 13 — Неверный пароль (негативный)
+  POST http://127.0.0.1:8000/api/auth/login [401 Unauthorized, 190B, 75ms]
+  √  HTTP 401
+
+→ 14 — Мой профиль
+  GET http://127.0.0.1:8000/api/me [200 OK, 221B, 4ms]
+  √  HTTP 200
+  √  Профиль соответствует пользователю
+
+→ 15 — Создать заказ
+  POST http://127.0.0.1:8000/api/orders [201 Created, 437B, 14ms]
+  √  HTTP 201 и CREATED
+
+→ 16 — Пустой заказ (негативный)
+  POST http://127.0.0.1:8000/api/orders [422 Unprocessable Entity, 337B, 4ms]
+  √  HTTP 422
+
+→ 17 — Заказы клиента
+  GET http://127.0.0.1:8000/api/orders [200 OK, 422B, 8ms]
+  √  HTTP 200 и заказ в списке
+
+→ 18 — Заказ клиента по id
+  GET http://127.0.0.1:8000/api/orders/10 [200 OK, 420B, 6ms]
+  √  HTTP 200 и id совпадает
+
+→ 18a — Регистрация второго клиента (для IDOR)
+  POST http://127.0.0.1:8000/api/auth/register [201 Created, 224B, 85ms]
+
+→ 18b — Логин второго клиента
+  POST http://127.0.0.1:8000/api/auth/login [200 OK, 317B, 100ms]
+  √  Второй пользователь вошёл
+
+→ 18c — IDOR: чтение чужого заказа запрещено
+  GET http://127.0.0.1:8000/api/orders/10 [404 Not Found, 173B, 4ms]
+  √  Чужой заказ скрыт (404)
+
+→ 18d — IDOR: отмена чужого заказа запрещена
+  POST http://127.0.0.1:8000/api/orders/10/cancel [404 Not Found, 173B, 5ms]
+  √  Чужой заказ нельзя отменить (404)
+
+→ 19 — Checkout заказа
+  POST http://127.0.0.1:8000/api/orders/10/checkout [200 OK, 422B, 14ms]
+  √  Заказ подтверждён
+
+→ 20 — Оплатить заказ
+  POST http://127.0.0.1:8000/api/orders/10/pay [200 OK, 444B, 16ms]
+  √  Заказ оплачен
+
+→ 20a — Создать заказ для проверки запрета ранней оплаты
+  POST http://127.0.0.1:8000/api/orders [201 Created, 437B, 14ms]
+  √  Есть неоплаченный заказ
+
+→ 21 — Оплата без подтверждения (негативный)
+  POST http://127.0.0.1:8000/api/orders/11/pay [409 Conflict, 225B, 6ms]
+  √  Оплата до подтверждения запрещена (409)
+
+→ 21a — Создать отдельный заказ для отмены
+  POST http://127.0.0.1:8000/api/orders [201 Created, 437B, 8ms]
+  √  Создан второй заказ
+
+→ 21b — Отменить неоплаченный заказ
+  POST http://127.0.0.1:8000/api/orders/12/cancel [200 OK, 422B, 11ms]
+  √  Статус CANCELLED
+
+→ 22 — Логин сотрудника
+  POST http://127.0.0.1:8000/api/auth/login [200 OK, 300B, 82ms]
+  √  Вход сотрудника успешен
+
+→ 23 — Список заказов сотрудника
+  GET http://127.0.0.1:8000/api/staff/orders [200 OK, 3.67kB, 7ms]
+  √  HTTP 200
+
+→ 24 — Перевести заказ в PREPARING
+  PATCH http://127.0.0.1:8000/api/staff/orders/10/status [200 OK, 422B, 13ms]
+  √  PREPARING
+
+→ 25 — Перевести заказ в BAKING
+  PATCH http://127.0.0.1:8000/api/staff/orders/10/status [200 OK, 419B, 11ms]
+  √  BAKING
+
+→ 26 — Перевести заказ в READY
+  PATCH http://127.0.0.1:8000/api/staff/orders/10/status [200 OK, 418B, 11ms]
+  √  READY
+
+→ 27 — Перевести заказ в DELIVERING
+  PATCH http://127.0.0.1:8000/api/staff/orders/10/status [200 OK, 423B, 14ms]
+  √  DELIVERING
+
+→ 28 — Перевести заказ в DELIVERED
+  PATCH http://127.0.0.1:8000/api/staff/orders/10/status [200 OK, 422B, 11ms]
+  √  DELIVERED
+
+→ 29 — Неверный переход из terminal state (негативный)
+  PATCH http://127.0.0.1:8000/api/staff/orders/10/status [409 Conflict, 220B, 4ms]
+  √  HTTP 409
+
+→ 30 — Клиент не может вызвать staff API (негативный)
+  GET http://127.0.0.1:8000/api/staff/orders [403 Forbidden, 178B, 6ms]
+  √  HTTP 403
+
+→ 31 — Выход клиента и отзыв токена
+  POST http://127.0.0.1:8000/api/auth/logout [204 No Content, 81B, 9ms]
+  √  HTTP 204
+
+→ 32 — Токен после logout больше не работает
+  GET http://127.0.0.1:8000/api/me [401 Unauthorized, 215B, 3ms]
+  √  HTTP 401 после logout
+
+┌─────────────────────────┬───────────────────┬──────────────────┐
+│                         │          executed │           failed │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│              iterations │                 1 │                0 │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│                requests │                39 │                0 │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│            test-scripts │                38 │                0 │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│      prerequest-scripts │                 2 │                0 │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│              assertions │                46 │                0 │
+├─────────────────────────┴───────────────────┴──────────────────┤
+│ total run duration: 4s                                         │
+├────────────────────────────────────────────────────────────────┤
+│ total data received: 10.83kB (approx)                          │
+├────────────────────────────────────────────────────────────────┤
+│ average response time: 19ms [min: 2ms, max: 100ms, s.d.: 27ms] │
+└────────────────────────────────────────────────────────────────┘

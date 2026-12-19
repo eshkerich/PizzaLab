@@ -1,0 +1,126 @@
+{
+  "generated_at_utc": "2026-12-19T23:01:29.986313+00:00",
+  "tool": "HTTPX async load runner",
+  "target": "PizzaLab FastAPI / SQLite local test instance",
+  "profile": {
+    "actions": [
+      "/api/health",
+      "/api/pizzas",
+      "/api/pizzas/1"
+    ],
+    "think_time_seconds": 0.02,
+    "metric": "p95 response time, RPS, error rate"
+  },
+  "degradation_threshold": "p95 > max(2 × baseline p95, 500 ms) or error rate > 1%",
+  "degradation_users": 50,
+  "stages": [
+    {
+      "name": "baseline",
+      "users": 1,
+      "iterations_per_user": 20,
+      "requests": 60,
+      "duration_seconds": 0.651,
+      "throughput_rps": 92.14,
+      "mean_ms": 2.91,
+      "median_ms": 2.84,
+      "p95_ms": 3.43,
+      "max_ms": 3.6,
+      "error_count": 0,
+      "error_rate_pct": 0.0,
+      "http_statuses": {
+        "200": 60
+      },
+      "sample_errors": []
+    },
+    {
+      "name": "target",
+      "users": 10,
+      "iterations_per_user": 12,
+      "requests": 360,
+      "duration_seconds": 1.103,
+      "throughput_rps": 326.48,
+      "mean_ms": 23.46,
+      "median_ms": 15.27,
+      "p95_ms": 63.92,
+      "max_ms": 117.15,
+      "error_count": 0,
+      "error_rate_pct": 0.0,
+      "http_statuses": {
+        "200": 360
+      },
+      "sample_errors": []
+    },
+    {
+      "name": "load",
+      "users": 25,
+      "iterations_per_user": 8,
+      "requests": 600,
+      "duration_seconds": 2.104,
+      "throughput_rps": 285.21,
+      "mean_ms": 74.0,
+      "median_ms": 50.21,
+      "p95_ms": 211.63,
+      "max_ms": 549.21,
+      "error_count": 0,
+      "error_rate_pct": 0.0,
+      "http_statuses": {
+        "200": 600
+      },
+      "sample_errors": []
+    },
+    {
+      "name": "stress_1",
+      "users": 50,
+      "iterations_per_user": 6,
+      "requests": 900,
+      "duration_seconds": 4.301,
+      "throughput_rps": 209.23,
+      "mean_ms": 194.08,
+      "median_ms": 137.89,
+      "p95_ms": 538.38,
+      "max_ms": 1529.0,
+      "error_count": 0,
+      "error_rate_pct": 0.0,
+      "http_statuses": {
+        "200": 900
+      },
+      "sample_errors": []
+    },
+    {
+      "name": "stress_2",
+      "users": 100,
+      "iterations_per_user": 5,
+      "requests": 1500,
+      "duration_seconds": 12.61,
+      "throughput_rps": 118.96,
+      "mean_ms": 729.08,
+      "median_ms": 512.18,
+      "p95_ms": 2135.46,
+      "max_ms": 5219.79,
+      "error_count": 0,
+      "error_rate_pct": 0.0,
+      "http_statuses": {
+        "200": 1500
+      },
+      "sample_errors": []
+    },
+    {
+      "name": "stress_3",
+      "users": 150,
+      "iterations_per_user": 4,
+      "requests": 1800,
+      "duration_seconds": 15.927,
+      "throughput_rps": 113.02,
+      "mean_ms": 1140.48,
+      "median_ms": 779.64,
+      "p95_ms": 3412.49,
+      "max_ms": 10594.73,
+      "error_count": 0,
+      "error_rate_pct": 0.0,
+      "http_statuses": {
+        "200": 1800
+      },
+      "sample_errors": []
+    }
+  ]
+}

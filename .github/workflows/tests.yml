@@ -1,0 +1,47 @@
+name: PizzaLab tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: requirements-dev.txt
+
+      - name: Install Python dependencies
+        run: python -m pip install -r requirements-dev.txt
+
+      - name: Install Playwright browsers
+        run: python -m playwright install --with-deps chromium firefox webkit
+
+      - name: Run tests and enforce coverage threshold
+        run: >-
+          python -m pytest
+          --cov=app
+          --cov-branch
+          --cov-config=.coveragerc
+          --cov-report=term-missing
+          --cov-report=xml:docs/reports/coverage.xml
+          --cov-report=html:docs/reports/coverage-html
+          --cov-fail-under=70
+
+      - name: Static analysis (Ruff)
+        run: ruff check .
+
+      - name: Check JavaScript syntax
+        run: node --check app/static/app.js
