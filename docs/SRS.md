@@ -38,33 +38,37 @@
 
 ### 3.2 Use Case diagram (PlantUML)
 
-```plantuml
-@startuml
-left to right direction
+```mermaid
+usecase-beta
+direction LR
+
 actor "Гость" as Guest
 actor "Клиент" as Customer
 actor "Сотрудник" as Staff
-rectangle "PizzaLab" {
-  usecase "UC-01\nПросмотреть меню" as UC1
-  usecase "UC-02\nРегистрация / вход" as UC2
-  usecase "UC-03\nРасчёт доставки" as UC3
-  usecase "UC-04\nСоздать заказ" as UC4
-  usecase "UC-05\nПодтвердить и оплатить" as UC5
-  usecase "UC-06\nОтменить заказ" as UC6
-  usecase "UC-07\nМои заказы / статус" as UC7
-  usecase "UC-08\nИзменить статус заказа" as UC8
-}
+
+systemBoundary "PizzaLab"
+  UC1("UC-01\nПросмотреть меню")
+  UC2("UC-02\nРегистрация / вход")
+  UC3("UC-03\nРасчёт доставки")
+  UC4("UC-04\nСоздать заказ")
+  UC5("UC-05\nПодтвердить и оплатить")
+  UC6("UC-06\nОтменить заказ")
+  UC7("UC-07\nМои заказы / статус")
+  UC8("UC-08\nИзменить статус заказа")
+end
+
 Guest --> UC1
 Guest --> UC2
 Guest --> UC3
+
 Customer --> UC1
 Customer --> UC3
 Customer --> UC4
 Customer --> UC5
 Customer --> UC6
 Customer --> UC7
+
 Staff --> UC8
-@enduml
 ```
 
 ### 3.3 Основные сценарии
