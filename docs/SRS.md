@@ -42,11 +42,11 @@
 usecase-beta
 direction LR
 
-actor "Гость" as Guest
-actor "Клиент" as Customer
-actor "Сотрудник" as Staff
+actor Guest("Гость")
+actor Customer("Клиент")
+actor Staff("Сотрудник")
 
-systemBoundary "PizzaLab"
+systemBoundary PizzaLab
   UC1("UC-01\nПросмотреть меню")
   UC2("UC-02\nРегистрация / вход")
   UC3("UC-03\nРасчёт доставки")
